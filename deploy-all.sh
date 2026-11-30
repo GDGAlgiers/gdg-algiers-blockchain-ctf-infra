@@ -15,9 +15,9 @@ esac
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 CHALLENGES=(
-    "challenge-cairo"
     "challenge-eth"
-    "challenge-solana"
+    "ForgottenWallet"
+    "LuckyCoin"
 )
 
 # Get external IP address
@@ -44,7 +44,7 @@ get_external_ip() {
 EXTERNAL_IP=$(get_external_ip)
 
 echo "==========================================="
-echo "  Shellmates CTF Blockchain - Deploy All"
+echo "  GDG Algiers CTF Blockchain - Deploy All"
 echo "==========================================="
 echo ""
 echo "🌐 Detected External IP: $EXTERNAL_IP"
@@ -53,7 +53,7 @@ echo ""
 for challenge in "${CHALLENGES[@]}"; do
     echo "🚀 Starting $challenge..."
     cd "$SCRIPT_DIR/$challenge"
-    docker-compose up -d --build --force-recreate
+    BIND_ADDRESS=127.0.0.1 docker-compose up -d --build --force-recreate
     echo "✅ $challenge started!"
     echo ""
 done
@@ -63,9 +63,9 @@ echo "  All challenges are now running!"
 echo "=========================================="
 echo ""
 echo "Challenge URLs (serve these through an HTTPS reverse proxy):"
-echo "  - challenge-cairo:        $ORIGIN:48334/"
 echo "  - challenge-eth:          $ORIGIN:48335/"
-echo "  - challenge-solana:       $ORIGIN:48336/"
+echo "  - ForgottenWallet:        $ORIGIN:48337/"
+echo "  - LuckyCoin:              $ORIGIN:48336/"
 echo ""
 echo "⚠️  Launcher ports bind to loopback only; configure an HTTPS reverse proxy before exposing them."
 echo ""

@@ -1,15 +1,15 @@
 # GDG Algiers Blockchain CTF Infrastructure
 
 Docker infrastructure for the GDG Algiers CTF blockchain CTF. The repository
-currently contains an Ethereum challenge and a shared launcher UI based on the
+contains Ethereum challenges and a shared launcher UI based on the
 Paradigm CTF infrastructure. The launcher UI follows the GDG Algiers CTF visual
 identity (near-black base, signal-red accents, angular display typography);
 see `gdg_algiers_ctf_visual_identity.md`.
 
 ## Repository layout
 
-- `challenge-eth/` - Ethereum challenge image, Compose configuration, contract,
-  and deployment code.
+- `challenge-eth/`, `ForgottenWallet/`, and `LuckyCoin/` - Ethereum challenge
+  images, Compose configurations, contracts, and deployment code.
 - `challenge-base/` - shared base image.
 - `images/challenge/` - shared blockchain launcher and frontend.
 - `images/build.sh` - builds the base image and the Ethereum launcher image.
@@ -63,8 +63,7 @@ cd challenge-eth
 docker-compose up --build
 ```
 
-Open [http://127.0.0.1:48335/](http://127.0.0.1:48335/). The Compose
-configuration binds the launcher to loopback only.
+Open [http://127.0.0.1:48335/](http://127.0.0.1:48335/).
 
 Stop it with:
 
@@ -75,10 +74,32 @@ docker-compose down
 Keep real flags out of Git. The `.env` file is ignored and
 `.env.example` contains only a placeholder.
 
+## Access from the same Wi-Fi
+
+Copy each challenge's `.env.example` to `.env` and configure its flag. The
+examples use different ports: Ethereum `48335`,
+LuckyCoin `48336`, and ForgottenWallet `48337`.
+
+Run all three with:
+
+```sh
+./local-deploy-all.sh
+```
+
+The script detects the host's LAN IP, configures each challenge's `ORIGIN` for
+that address, starts the launchers, and prints their URLs. Set `LAN_IP` if
+automatic detection selects the wrong network interface. Open those URLs from
+another device on the same Wi-Fi; allow the ports through the host firewall if
+needed. This exposes the challenges to the local network only if your
+router/firewall does not forward these ports to the Internet. Do not use this
+HTTP setup on an untrusted network.
+
 ## Public deployment
 
 For a public deployment, terminate TLS with a reverse proxy and forward the
-public HTTPS origin to the local launcher:
+public HTTPS origin to the launcher. Set `BIND_ADDRESS=127.0.0.1` in each
+challenge's `.env` so the launcher is not directly reachable on other
+interfaces:
 
 ```env
 PUBLIC_PORT=48335
@@ -88,14 +109,11 @@ SESSION_COOKIE_SECURE=true
 CHALLENGE_NAME=Ethereum Challenge
 ```
 
-The launcher must remain bound to `127.0.0.1:48335`; do not expose port `48335`
-directly to the Internet. See [DEPLOY.md](./DEPLOY.md) for the reverse-proxy
-and firewall guidance.
+Do not expose launcher ports directly to the Internet. See [DEPLOY.md](./DEPLOY.md)
+for the reverse-proxy and firewall guidance.
 
-The root `deploy-all.sh`, `local-deploy-all.sh`, and `stop-all.sh` scripts
-currently enumerate Cairo and Solana challenge directories as well. Those
-directories are not present in this checkout, so use the `challenge-eth`
-Compose commands above for the runnable configuration.
+`deploy-all.sh` uses loopback binding for HTTPS reverse-proxy deployments;
+`local-deploy-all.sh` binds to all interfaces for same-Wi-Fi access.
 
 ## Web interface
 

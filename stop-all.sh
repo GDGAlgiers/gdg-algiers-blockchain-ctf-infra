@@ -8,13 +8,13 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 CHALLENGES=(
-    "challenge-cairo"
     "challenge-eth"
-    "challenge-solana"
+    "ForgottenWallet"
+    "LuckyCoin"
 )
 
 echo "=========================================="
-echo "  Shellmates CTF Blockchain - Stop All"
+echo "  GDG Algiers CTF Blockchain - Stop All"
 echo "=========================================="
 echo ""
 

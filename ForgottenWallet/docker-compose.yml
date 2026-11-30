@@ -1,0 +1,19 @@
+services:
+  launcher:
+    build:
+      context: .
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${PUBLIC_PORT}:8080"
+    environment:
+      - FLAG=${FLAG:?FLAG must be set}
+      - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-true}
+      - ORIGIN=${ORIGIN:?ORIGIN must be set to the HTTPS public origin}
+      - CHALLENGE_NAME=${CHALLENGE_NAME:-Ethereum Challenge}
+      - LAUNCHER_PORT=8080
+      # - DISABLE_TICKET=true
+      - EVM_VERSION=${EVM_VERSION}
+      # - ANVIL_EXTRA_OPTIONS=${ANVIL_EXTRA_OPTIONS}
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
