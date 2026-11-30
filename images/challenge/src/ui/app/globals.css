@@ -1,0 +1,528 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * GDG Algiers CTF — visual identity
+ * Base: near-black textured background.
+ * Primary accent: signal red (#F21D2B).
+ * Contrast: bold white typography + soft grey secondary.
+ * Palette intentionally restricted; no additional accent colours.
+ */
+@layer base {
+  :root {
+    --background: 0 0% 96.1%;
+    --foreground: 240 8.3% 4.7%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 8.3% 4.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 8.3% 4.7%;
+    --primary: 356.1 89.1% 53.1%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.2% 92%;
+    --secondary-foreground: 240 8.3% 4.7%;
+    --muted: 240 4.2% 92%;
+    --muted-foreground: 225 3.2% 38%;
+    --accent: 240 4.2% 90%;
+    --accent-foreground: 240 8.3% 4.7%;
+    --destructive: 356.1 89.1% 53.1%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 4.2% 82%;
+    --input: 240 4.2% 82%;
+    --ring: 356.1 89.1% 53.1%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 8.3% 4.7%;
+    --foreground: 0 0% 96.1%;
+    --card: 240 4.2% 9.4%;
+    --card-foreground: 0 0% 96.1%;
+    --popover: 240 4.2% 9.4%;
+    --popover-foreground: 0 0% 96.1%;
+    --primary: 356.1 89.1% 53.1%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.2% 9.4%;
+    --secondary-foreground: 0 0% 96.1%;
+    --muted: 240 4.2% 9.4%;
+    --muted-foreground: 225 3.2% 75.7%;
+    --accent: 240 4.2% 13%;
+    --accent-foreground: 0 0% 96.1%;
+    --destructive: 356.1 89.1% 53.1%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 4.2% 16%;
+    --input: 240 4.2% 16%;
+    --ring: 356.1 89.1% 53.1%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    position: relative;
+    overflow-x: hidden;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Subtle grain / fine noise texture — understated, never reduces contrast */
+  body::before {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
+  }
+
+  /* Red diagonal corner stripes — framing device in opposing corners */
+  body::after {
+    position: fixed;
+    z-index: 21;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    background-repeat: no-repeat;
+    background-image:
+      repeating-linear-gradient(45deg, hsl(var(--primary) / 0.5) 0 2px, transparent 2px 8px),
+      repeating-linear-gradient(45deg, hsl(var(--primary) / 0.5) 0 2px, transparent 2px 8px);
+    background-position: top right, bottom left;
+    background-size: 56px 56px;
+    background-origin: border-box;
+    mask-image:
+      radial-gradient(ellipse 70px 70px at top right, black 45%, transparent 100%),
+      radial-gradient(ellipse 70px 70px at bottom left, black 45%, transparent 100%);
+    mask-composite: add;
+    -webkit-mask-image:
+      radial-gradient(ellipse 70px 70px at top right, black 45%, transparent 100%),
+      radial-gradient(ellipse 70px 70px at bottom left, black 45%, transparent 100%);
+    -webkit-mask-composite: source-over;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* CTF event badge — rounded red outline, bold uppercase lettering     */
+/* ------------------------------------------------------------------ */
+.event-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid hsl(var(--primary) / 0.6);
+  border-radius: 0.5rem;
+  color: hsl(var(--foreground));
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.event-badge svg {
+  color: hsl(var(--primary));
+}
+
+.event-badge-code {
+  color: hsl(var(--primary));
+  font-family: var(--font-mono), monospace;
+  font-weight: 700;
+}
+
+.event-badge-sep {
+  display: inline-block;
+  width: 1px;
+  align-self: stretch;
+  min-height: 0.85rem;
+  background: hsl(var(--primary) / 0.6);
+}
+
+/* Minimal animations and effects */
+.pulse-subtle {
+  animation: pulse-subtle 3s infinite;
+}
+
+@keyframes pulse-subtle {
+  0% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px hsl(var(--primary) / 0.18);
+}
+
+/* Outlined containers — rounded rectangular red outline */
+.minimal-card {
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border-color: hsl(var(--primary) / 0.28);
+  box-shadow: inset 0 1px 0 hsl(var(--primary) / 0.06);
+  animation: panel-enter 0.55s ease-out both;
+}
+
+.minimal-card:nth-child(1) { animation-delay: 0.12s; }
+.minimal-card:nth-child(2) { animation-delay: 0.22s; }
+
+.minimal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 12px hsl(var(--primary) / 0.18);
+  border-color: hsl(var(--primary) / 0.6);
+}
+
+.operator-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid hsl(var(--primary) / 0.2);
+  border-left: 2px solid hsl(var(--primary));
+  background: hsl(var(--background) / 0.72);
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+
+.dark .operator-strip {
+  background: hsl(var(--background) / 0.7);
+}
+
+.panel-kicker {
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Red vertical separators */
+.sep-red {
+  color: hsl(var(--primary) / 0.55);
+}
+
+.terminal-window {
+  position: relative;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  background: hsl(var(--muted) / 0.85);
+  color: hsl(var(--foreground));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.terminal-window:hover {
+  border-color: hsl(var(--primary) / 0.5);
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.12);
+}
+
+.dark .terminal-window {
+  background: hsl(var(--background) / 0.85);
+}
+
+.terminal-prompt {
+  color: hsl(var(--primary));
+  user-select: none;
+}
+
+.signal-bars {
+  display: inline-flex;
+  align-items: end;
+  gap: 2px;
+  height: 0.8rem;
+}
+
+.signal-bars i {
+  display: block;
+  width: 2px;
+  background: hsl(var(--primary));
+}
+
+.signal-bars i:nth-child(1) { height: 25%; opacity: 0.45; }
+.signal-bars i:nth-child(2) { height: 50%; opacity: 0.65; }
+.signal-bars i:nth-child(3) { height: 75%; opacity: 0.8; }
+.signal-bars i:nth-child(4) { height: 100%; }
+
+.status-bar {
+  box-shadow: inset 0 1px 0 hsl(var(--primary) / 0.06);
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.telemetry-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid hsl(var(--primary) / 0.18);
+  background: hsl(var(--card) / 0.65);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  animation: panel-enter 0.45s ease-out both;
+}
+
+.telemetry-item:nth-child(1) { animation-delay: 0.2s; }
+.telemetry-item:nth-child(2) { animation-delay: 0.28s; }
+.telemetry-item:nth-child(3) { animation-delay: 0.36s; }
+
+.telemetry-item:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.5);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.telemetry-item span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.telemetry-item b,
+.telemetry-item small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.telemetry-item small {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.55rem;
+}
+
+.telemetry-item strong {
+  margin-left: auto;
+  color: hsl(var(--primary));
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  transition: all 0.3s ease;
+}
+
+.status-active {
+  background-color: hsl(var(--primary));
+  box-shadow: 0 0 8px hsl(var(--primary) / 0.6);
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+.status-inactive {
+  background-color: hsl(var(--muted-foreground) / 0.75);
+  box-shadow: 0 0 6px hsl(var(--muted-foreground) / 0.4);
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 6px hsl(var(--primary) / 0.35); }
+  50% { box-shadow: 0 0 14px hsl(var(--primary) / 0.85); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Diagonal striped progress — matches diagonal corner-stripe language */
+.progress-bar-animated {
+  background-size: 30px 30px;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  animation: progress-bar-stripes 1s linear infinite;
+}
+
+@keyframes progress-bar-stripes {
+  from {
+    background-position: 30px 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.terminal-text {
+  font-family: var(--font-mono), "Courier New", monospace;
+}
+
+.minimal-button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.minimal-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px hsl(var(--primary) / 0.25);
+}
+
+.minimal-button:active {
+  transform: translateY(1px);
+}
+
+.minimal-button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transform: translateX(-120%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  transition: transform 0.45s ease;
+}
+
+.minimal-button:hover::after {
+  transform: translateX(120%);
+}
+
+.minimal-input {
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.minimal-input:focus {
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.2), 0 0 18px hsl(var(--primary) / 0.12);
+}
+
+@media (max-width: 640px) {
+  .operator-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Improved scrollbar styles */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 139, 139, 0.3) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(139, 139, 139, 0.3);
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(139, 139, 139, 0.5);
+}
+
+/* For horizontal scrollbars */
+.custom-scrollbar-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 139, 139, 0.3) transparent;
+}
+
+.custom-scrollbar-x::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar-x::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.custom-scrollbar-x::-webkit-scrollbar-thumb {
+  background-color: rgba(139, 139, 139, 0.3);
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.custom-scrollbar-x::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(139, 139, 139, 0.5);
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
