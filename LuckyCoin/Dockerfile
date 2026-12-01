@@ -15,7 +15,7 @@ RUN SOLC_VERSION="0.8.28" \
 RUN true \
     && cd /home/ctf \
     && pip install -r requirements.txt --break-system-packages \
-    && cd /tmp \
+    && cd /tmp/contracts \
     && forge build --out /home/ctf/compiled \
     && rm -rf /tmp/contracts \
     && true
